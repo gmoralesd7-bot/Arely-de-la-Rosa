@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Referencias y Enlaces</title>
+  
+  <!-- Tipografía educativa bonita -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #0d4a2a 0%, #1b6b3b 25%, #2d8650 50%, #4caf50 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 30px;
+      background: white;
+      border-radius: 25px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      text-align: center;
+      color: #1b5e20;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(27, 94, 32, 0.2);
+      font-weight: 700;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #2e7d32;
+      font-size: 1.2em;
+      margin-bottom: 40px;
+      font-weight: 600;
+    }
+
+    .intro {
+      background: linear-gradient(135deg, #a8e6cf, #88d8a3);
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      border-left: 6px solid #1b5e20;
+      box-shadow: 0 5px 15px rgba(27, 94, 32, 0.2);
+    }
+
+    .intro p {
+      color: #2d3436;
+      font-size: 1.1em;
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    .references-section {
+      display: grid;
+      gap: 25px;
+    }
+
+    .reference-card {
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s, box-shadow 0.3s;
+      border-top: 5px solid;
+    }
+
+    .reference-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .reference-card:nth-child(1) {
+      background: linear-gradient(135deg, #a8e6cf, #88d8a3);
+      border-top-color: #00b894;
+    }
+
+    .reference-card:nth-child(2) {
+      background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+      border-top-color: #2e7d32;
+    }
+
+    .reference-card:nth-child(3) {
+      background: linear-gradient(135deg, #81c784, #66bb6a);
+      border-top-color: #0984e3;
+    }
+
+    .reference-card:nth-child(4) {
+      background: linear-gradient(135deg, #a5d6a7, #81c784);
+      border-top-color: #4caf50;
+    }
+
+    .reference-card:nth-child(5) {
+      background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+      border-top-color: #00b894;
+    }
+
+    .reference-card:nth-child(6) {
+      background: linear-gradient(135deg, #a5d6a7, #81c784);
+      border-top-color: #2e7d32;
+    }
+
+    .reference-card:nth-child(7) {
+      background: linear-gradient(135deg, #d4fc79, #96e6a1);
+      border-top-color: #00b894;
+    }
+
+    .reference-title {
+      font-size: 1.5em;
+      margin-bottom: 10px;
+      color: #2d3436;
+      font-weight: 700;
+    }
+
+    .reference-author {
+      color: #2d3436;
+      font-size: 1.1em;
+      line-height: 1.8;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .reference-source {
+      color: #636e72;
+      font-size: 1em;
+      line-height: 1.6;
+      font-style: italic;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reference-source::before {
+      content: "📚";
+      font-size: 1.2em;
+    }
+
+    .additional-note {
+      background: linear-gradient(135deg, #a8e6cf, #88d8a3);
+      padding: 25px;
+      border-radius: 15px;
+      margin-top: 30px;
+      border-left: 6px solid #00b894;
+      box-shadow: 0 5px 15px rgba(0, 184, 148, 0.2);
+    }
+
+    .additional-note p {
+      color: #2d3436;
+      font-size: 1.1em;
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    .highlight {
+      background: rgba(255, 255, 255, 0.7);
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-weight: 700;
+      color: #2d3436;
+    }
+
+    .buttons-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 25px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      flex: 1;
+      min-width: 150px;
+      max-width: 250px;
+      font-weight: 500;
+    }
+
+    .btn-regresar {
+      background: linear-gradient(135deg, #2e7d32, #4caf50);
+      color: white;
+    }
+
+    .btn-regresar:hover {
+      background: linear-gradient(135deg, #1b5e20, #2e7d32);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+    }
+
+    .btn-continuar {
+      background: linear-gradient(135deg, #1b5e20, #2e7d32);
+      color: white;
+    }
+
+    .btn-continuar:hover {
+      background: linear-gradient(135deg, #2e7d32, #4caf50);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 25px;
+      }
+
+      h1 {
+        font-size: 2em;
+      }
+
+      .buttons-container {
+        flex-direction: column;
+      }
+
+      .btn {
+        max-width: 100%;
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="container">
+    <h1>10. Referencias y Enlaces</h1>
+    <p class="subtitle">Fuentes para fundamentar el OVA</p>
+
+    <div class="intro">
+      <p>Para fundamentar el OVA, puedes usar las siguientes fuentes académicas y recursos que abordan temas de aprendizaje autónomo, estrategias educativas y uso de tecnología en la educación superior.</p>
+    </div>
+
+    <div class="references-section">
+      <div class="reference-card">
+        <div class="reference-title">García, Marcelo</div>
+        <div class="reference-author">"Docencia universitaria: formación y aprendizaje"</div>
+        <div class="reference-source">(definición de aprendizaje autónomo) - Redalyc</div>
+      </div>
+
+      <div class="reference-card">
+        <div class="reference-title">Contreras Penados, J. F. (2024)</div>
+        <div class="reference-author">"Aprendizaje significativo en la modalidad virtual en estudiantes de educación superior"</div>
+        <div class="reference-source">Revista Docencia Universitaria, USAC - Revista DUSAC</div>
+      </div>
+
+      <div class="reference-card">
+        <div class="reference-title">Estrategias Heutagógicas</div>
+        <div class="reference-author">Para aprendizaje autodirigido</div>
+        <div class="reference-source">Revista Digital UCE</div>
+      </div>
+
+      <div class="reference-card">
+        <div class="reference-title">Evaluación del Aprendizaje Autónomo</div>
+        <div class="reference-author">En la Universidad de San Carlos</div>
+        <div class="reference-source">Catálogo SIIDCA</div>
+      </div>
+
+      <div class="reference-card">
+        <div class="reference-title">Principios de Universidades Centradas en el Estudiante</div>
+        <div class="reference-author">Y la interacción con TIC</div>
+        <div class="reference-source">Revista Espacios</div>
+      </div>
+    </div>
+
+    <div class="additional-note">
+      <p>
+        Además, podrías añadir <span class="highlight">enlaces a recursos internacionales</span> sobre aprendizaje autónomo, ética digital y uso de tecnología, para complementar el contenido del OVA.
+      </p>
+    </div>
+
+    <div class="buttons-container">
+      <button class="btn btn-regresar" onclick="document.location='nueve.html'">
+        ⬅ Página Anterior
+      </button>
+      <button class="btn btn-regresar" onclick="document.location='menu.html'">
+        ⬅ Regresar al Menú
+      </button>
+      <button class="btn btn-continuar" onclick="document.location='once.html'">
+        Continuar a Siguiente Página ➡
+      </button>
+    </div>
+  </div>
+
+</body>
+</html>

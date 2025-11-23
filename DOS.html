@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Principios pedagógicos universitarios que sustenta</title>
+
+  <!-- Tipografía educativa bonita -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #6B7280 0%, #9CA3AF 50%, #D1D5DB 100%);
+      min-height: 100vh;
+      padding: 20px;
+      color: #1F2937;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.12;
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 30px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(249, 250, 251, 0.98));
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(229, 231, 235, 0.8);
+    }
+
+    h1 {
+      color: #1F2937;
+      font-size: 32px;
+      margin-bottom: 30px;
+      text-align: center;
+      border-bottom: 3px solid #6B7280;
+      padding-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .content {
+      font-size: 18px;
+      line-height: 1.8;
+      text-align: justify;
+      margin-bottom: 40px;
+      color: #374151;
+    }
+
+    .content p {
+      margin-bottom: 20px;
+    }
+
+    .principio-item {
+      background: rgba(243, 244, 246, 0.8);
+      padding: 25px;
+      margin-bottom: 25px;
+      border-radius: 12px;
+      border-left: 5px solid #6B7280;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      transition: all 0.3s ease;
+    }
+
+    .principio-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    .principio-imagen {
+      flex-shrink: 0;
+      width: 200px;
+      height: 150px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .principio-imagen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .principio-contenido {
+      flex: 1;
+    }
+
+    .principio-titulo {
+      font-weight: 600;
+      font-size: 22px;
+      color: #1F2937;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .principio-descripcion {
+      color: #4B5563;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    .principio-fuente {
+      font-size: 14px;
+      color: #6B7280;
+      font-style: italic;
+      margin-top: 10px;
+    }
+
+    .intro-text {
+      margin-bottom: 30px;
+      font-size: 18px;
+      text-align: center;
+      padding: 20px;
+      background: rgba(243, 244, 246, 0.6);
+      border-radius: 12px;
+    }
+
+    .conclusion {
+      margin-top: 30px;
+      padding: 25px;
+      background: rgba(243, 244, 246, 0.8);
+      border-radius: 12px;
+      border-left: 5px solid #6B7280;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .interaccion-section {
+      margin-top: 40px;
+      padding: 30px;
+      background: linear-gradient(135deg, rgba(107, 114, 128, 0.1), rgba(156, 163, 175, 0.1));
+      border-radius: 16px;
+      border: 2px solid #9CA3AF;
+    }
+
+    .interaccion-section h2 {
+      color: #1F2937;
+      font-size: 26px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .interaccion-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .interaccion-card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      border: 2px solid transparent;
+    }
+
+    .interaccion-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      border-color: #6B7280;
+    }
+
+    .interaccion-card.active {
+      background: linear-gradient(135deg, #6B7280, #9CA3AF);
+      color: white;
+      border-color: #4B5563;
+    }
+
+    .interaccion-emoji {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .interaccion-texto {
+      font-size: 16px;
+      font-weight: 500;
+      margin-top: 10px;
+    }
+
+    .feedback-message {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: 500;
+      display: none;
+    }
+
+    .feedback-message.show {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .feedback-message.correct {
+      background: rgba(34, 197, 94, 0.2);
+      color: #16a34a;
+      border: 2px solid #22c55e;
+    }
+
+    .feedback-message.incorrect {
+      background: rgba(239, 68, 68, 0.2);
+      color: #dc2626;
+      border: 2px solid #ef4444;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .buttons-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 25px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      flex: 1;
+      min-width: 150px;
+      max-width: 250px;
+      font-weight: 500;
+    }
+
+    .btn-regresar {
+      background: linear-gradient(135deg, #6B7280, #9CA3AF);
+      color: white;
+    }
+
+    .btn-regresar:hover {
+      background: linear-gradient(135deg, #4B5563, #6B7280);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-continuar {
+      background: linear-gradient(135deg, #4B5563, #6B7280);
+      color: white;
+    }
+
+    .btn-continuar:hover {
+      background: linear-gradient(135deg, #374151, #4B5563);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      .principio-item {
+        flex-direction: column;
+      }
+
+      .principio-imagen {
+        width: 100%;
+        height: 200px;
+      }
+
+      .interaccion-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .buttons-container {
+        flex-direction: column;
+      }
+
+      .btn {
+        max-width: 100%;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .content {
+        font-size: 16px;
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="container">
+    <h1>🎯 Principios pedagógicos universitarios que sustenta 📚</h1>
+
+    <div class="content">
+      <p class="intro-text">
+        💡 Al diseñar este OVA, se aplican varios principios pedagógicos de la educación superior:
+      </p>
+
+      <div class="principio-item">
+        <div class="principio-imagen">
+          <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&q=80" alt="Aprendizaje autónomo" />
+        </div>
+        <div class="principio-contenido">
+          <div class="principio-titulo">🎓 Aprendizaje autónomo</div>
+          <div class="principio-descripcion">El estudiante como gestor principal de su propio aprendizaje.</div>
+          <div class="principio-fuente">Redalyc, Revista Espacios</div>
+        </div>
+      </div>
+
+      <div class="principio-item">
+        <div class="principio-imagen">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=80" alt="Autorregulación" />
+        </div>
+        <div class="principio-contenido">
+          <div class="principio-titulo">📊 Responsabilidad y autorregulación</div>
+          <div class="principio-descripcion">Planifica, monitoriza y evalúa su progreso.</div>
+        </div>
+      </div>
+
+      <div class="principio-item">
+        <div class="principio-imagen">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&q=80" alt="Constructivismo" />
+        </div>
+        <div class="principio-contenido">
+          <div class="principio-titulo">🧠 Constructivismo</div>
+          <div class="principio-descripcion">El estudiante construye conocimiento activo, reflexionando sobre sus experiencias.</div>
+          <div class="principio-fuente">Wikipedia</div>
+        </div>
+      </div>
+
+      <div class="principio-item">
+        <div class="principio-imagen">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&q=80" alt="Colaboración" />
+        </div>
+        <div class="principio-contenido">
+          <div class="principio-titulo">🤝 Interacción colaborativa</div>
+          <div class="principio-descripcion">Aprendizaje social a través de intercambio con pares.</div>
+        </div>
+      </div>
+
+      <div class="principio-item">
+        <div class="principio-imagen">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&q=80" alt="Tecnología educativa" />
+        </div>
+        <div class="principio-contenido">
+          <div class="principio-titulo">💻 Uso proactivo de tecnología</div>
+          <div class="principio-descripcion">Mediar el aprendizaje con recursos digitales pertinentes.</div>
+          <div class="principio-fuente">Revista Espacios</div>
+        </div>
+      </div>
+
+      <div class="principio-item">
+        <div class="principio-imagen">
+          <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&q=80" alt="Evaluación" />
+        </div>
+        <div class="principio-contenido">
+          <div class="principio-titulo">✅ Evaluación formativa y autoevaluación</div>
+          <div class="principio-descripcion">Favorecer la metacognición y ajustes continuos.</div>
+        </div>
+      </div>
+
+      <div class="conclusion">
+        <p>
+          🌟 Además, se alinea con modelos universitarios inspirados en el modelo humboldtiano, que promueven la autonomía intelectual como ideal institucional.
+        </p>
+        <div class="principio-fuente">Wikipedia</div>
+      </div>
+    </div>
+
+    <div class="interaccion-section">
+      <h2>🎮 Actividad Interactiva: Identifica los Principios</h2>
+      <p style="text-align: center; color: #4B5563; margin-bottom: 20px;">
+        Selecciona el principio pedagógico que mejor describe cada situación:
+      </p>
+      
+      <div id="pregunta-actual">
+        <p style="font-weight: 600; color: #1F2937; margin-bottom: 15px; text-align: center;">
+          <span id="pregunta-texto">Un estudiante organiza su tiempo de estudio y establece sus propios objetivos de aprendizaje.</span>
+        </p>
+        
+        <div class="interaccion-content">
+          <div class="interaccion-card" onclick="seleccionarRespuesta(this, 'correcto')">
+            <div class="interaccion-emoji">🎓</div>
+            <div class="interaccion-texto">Aprendizaje autónomo</div>
+          </div>
+          <div class="interaccion-card" onclick="seleccionarRespuesta(this, 'incorrecto')">
+            <div class="interaccion-emoji">🤝</div>
+            <div class="interaccion-texto">Interacción colaborativa</div>
+          </div>
+          <div class="interaccion-card" onclick="seleccionarRespuesta(this, 'incorrecto')">
+            <div class="interaccion-emoji">💻</div>
+            <div class="interaccion-texto">Uso proactivo de tecnología</div>
+          </div>
+          <div class="interaccion-card" onclick="seleccionarRespuesta(this, 'incorrecto')">
+            <div class="interaccion-emoji">✅</div>
+            <div class="interaccion-texto">Evaluación formativa</div>
+          </div>
+        </div>
+        
+        <div class="feedback-message" id="feedback"></div>
+      </div>
+    </div>
+
+    <div class="buttons-container">
+      <button class="btn btn-regresar" onclick="document.location='UNO.html'">
+        ⬅ Página Anterior
+      </button>
+      <button class="btn btn-regresar" onclick="document.location='menu.html'">
+        ⬅ Regresar al Menú
+      </button>
+      <button class="btn btn-continuar" onclick="document.location='tres.html'">
+        Continuar a Siguiente Página ➡
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function seleccionarRespuesta(card, tipo) {
+      // Remover clase active de todas las tarjetas
+      const todasLasTarjetas = document.querySelectorAll('.interaccion-card');
+      todasLasTarjetas.forEach(t => t.classList.remove('active'));
+      
+      // Agregar clase active a la tarjeta seleccionada
+      card.classList.add('active');
+      
+      // Mostrar feedback
+      const feedback = document.getElementById('feedback');
+      feedback.classList.remove('show', 'correct', 'incorrect');
+      
+      setTimeout(() => {
+        if (tipo === 'correcto') {
+          feedback.textContent = '¡Correcto! 🎉 El aprendizaje autónomo implica que el estudiante gestiona su propio proceso de aprendizaje.';
+          feedback.classList.add('show', 'correct');
+        } else {
+          feedback.textContent = 'Intenta de nuevo. 💭 Piensa en quién está tomando el control del aprendizaje.';
+          feedback.classList.add('show', 'incorrect');
+        }
+      }, 300);
+      
+      // Permitir nueva selección después de 3 segundos
+      setTimeout(() => {
+        todasLasTarjetas.forEach(t => {
+          t.classList.remove('active');
+          t.style.pointerEvents = 'auto';
+        });
+        feedback.classList.remove('show');
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>

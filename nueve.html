@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Recursos y Herramientas</title>
+  
+  <!-- Tipografía educativa bonita -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #F3E5F5 0%, #E1BEE7 50%, #CE93D8 100%);
+      min-height: 100vh;
+      padding: 20px;
+      color: #1F2937;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.1;
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 30px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(250, 245, 255, 0.95));
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(156, 39, 176, 0.2);
+      border: 2px solid rgba(186, 104, 200, 0.4);
+    }
+
+    h1 {
+      text-align: center;
+      color: #6A1B9A;
+      font-size: 32px;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 4px rgba(156, 39, 176, 0.2);
+      font-weight: 600;
+      border-bottom: 4px solid #9C27B0;
+      padding-bottom: 15px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #7B1FA2;
+      font-size: 18px;
+      margin-bottom: 40px;
+      font-weight: 500;
+    }
+
+    .intro {
+      background: linear-gradient(135deg, rgba(243, 229, 245, 0.8), rgba(225, 190, 231, 0.6));
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      border-left: 6px solid #9C27B0;
+      box-shadow: 0 5px 15px rgba(156, 39, 176, 0.15);
+    }
+
+    .intro p {
+      color: #374151;
+      font-size: 18px;
+      line-height: 1.8;
+      font-weight: 500;
+    }
+
+    .resources-section {
+      display: grid;
+      gap: 30px;
+    }
+
+    .resource-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(250, 245, 255, 0.9));
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(156, 39, 176, 0.2);
+      transition: all 0.3s ease;
+      border: 3px solid #BA68C8;
+      display: flex;
+      gap: 25px;
+      align-items: flex-start;
+    }
+
+    .resource-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(156, 39, 176, 0.3);
+      border-color: #9C27B0;
+    }
+
+    .resource-image {
+      flex-shrink: 0;
+      width: 200px;
+      height: 150px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      border: 3px solid #BA68C8;
+    }
+
+    .resource-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .resource-content {
+      flex: 1;
+    }
+
+    .resource-title {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: #6A1B9A;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+    }
+
+    .resource-emoji {
+      font-size: 32px;
+      animation: bounceEmoji 2s ease-in-out infinite;
+    }
+
+    @keyframes bounceEmoji {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .resource-description {
+      color: #4B5563;
+      font-size: 16px;
+      line-height: 1.8;
+      font-weight: 500;
+      margin-bottom: 15px;
+    }
+
+    .tools-list {
+      background: rgba(243, 229, 245, 0.5);
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 15px;
+      border-left: 4px solid #9C27B0;
+    }
+
+    .tools-list ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .tools-list li {
+      padding: 12px 0;
+      padding-left: 35px;
+      position: relative;
+      color: #374151;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .tools-list li::before {
+      content: "🔧";
+      position: absolute;
+      left: 0;
+      font-size: 20px;
+      animation: rotateEmoji 2s ease-in-out infinite;
+    }
+
+    @keyframes rotateEmoji {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(15deg); }
+    }
+
+    .highlight {
+      background: rgba(186, 104, 200, 0.3);
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-weight: 600;
+      color: #6A1B9A;
+    }
+
+    .buttons-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 25px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      flex: 1;
+      min-width: 150px;
+      max-width: 250px;
+      font-weight: 500;
+    }
+
+    .btn-regresar {
+      background: linear-gradient(135deg, #9C27B0, #BA68C8);
+      color: white;
+    }
+
+    .btn-regresar:hover {
+      background: linear-gradient(135deg, #7B1FA2, #9C27B0);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(156, 39, 176, 0.4);
+    }
+
+    .btn-continuar {
+      background: linear-gradient(135deg, #7B1FA2, #9C27B0);
+      color: white;
+    }
+
+    .btn-continuar:hover {
+      background: linear-gradient(135deg, #6A1B9A, #7B1FA2);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(156, 39, 176, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .resource-card {
+        flex-direction: column;
+      }
+
+      .resource-image {
+        width: 100%;
+        height: 200px;
+      }
+
+      .container {
+        padding: 25px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="container">
+    <h1>🛠️ 9. Recursos y Herramientas 💻</h1>
+    <p class="subtitle">Recursos sugeridos para integrar en el OVA</p>
+
+    <div class="intro">
+      <p>💡 Algunos recursos sugeridos para integrar en el OVA que facilitarán la creación de contenido, la evaluación y la planificación del aprendizaje.</p>
+    </div>
+
+    <div class="resources-section">
+      <div class="resource-card">
+        <div class="resource-image">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&q=80" alt="Plataforma LMS" />
+        </div>
+        <div class="resource-content">
+          <h2 class="resource-title">
+            <span class="resource-emoji">💻</span>
+            Plataforma LMS
+          </h2>
+          <p class="resource-description">
+            <span class="highlight">Moodle o Canvas</span> para alojar módulos, actividades y foros de discusión. Estas plataformas ofrecen un entorno completo para gestionar el aprendizaje en línea.
+          </p>
+        </div>
+      </div>
+
+      <div class="resource-card">
+        <div class="resource-image">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&q=80" alt="Herramientas de creación" />
+        </div>
+        <div class="resource-content">
+          <h2 class="resource-title">
+            <span class="resource-emoji">🎨</span>
+            Herramientas para Crear Contenido
+          </h2>
+          <div class="tools-list">
+            <ul>
+              <li><span class="highlight">Canva o PowerPoint</span> para presentaciones / infografías.</li>
+              <li><span class="highlight">MindMeister o Coggle</span> para mapas mentales.</li>
+              <li><span class="highlight">Loom o Screencast-O-Matic</span> para grabar vídeo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="resource-card">
+        <div class="resource-image">
+          <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&q=80" alt="Autoevaluación" />
+        </div>
+        <div class="resource-content">
+          <h2 class="resource-title">
+            <span class="resource-emoji">📝</span>
+            Herramientas de Autoevaluación
+          </h2>
+          <p class="resource-description">
+            <span class="highlight">Cuestionarios en el LMS</span> o <span class="highlight">formularios (Google Forms)</span> para crear evaluaciones interactivas. Permiten retroalimentación inmediata y seguimiento del progreso.
+          </p>
+        </div>
+      </div>
+
+      <div class="resource-card">
+        <div class="resource-image">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=80" alt="Planificación" />
+        </div>
+        <div class="resource-content">
+          <h2 class="resource-title">
+            <span class="resource-emoji">📋</span>
+            Apps para Planificación
+          </h2>
+          <p class="resource-description">
+            <span class="highlight">Trello, Notion, Google Keep</span> para organizar tareas, notas y proyectos de aprendizaje. Facilitan la gestión del tiempo y la organización del estudio.
+          </p>
+        </div>
+      </div>
+
+      <div class="resource-card">
+        <div class="resource-image">
+          <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&q=80" alt="Recursos de lectura" />
+        </div>
+        <div class="resource-content">
+          <h2 class="resource-title">
+            <span class="resource-emoji">📚</span>
+            Recursos de Lectura
+          </h2>
+          <p class="resource-description">
+            <span class="highlight">Artículos y estudios</span> (ver referencias abajo) para complementar el aprendizaje y profundizar en los temas. Incluyen bibliografía académica y recursos digitales confiables.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="buttons-container">
+      <button class="btn btn-regresar" onclick="document.location='ocho.html'">
+        ⬅ Página Anterior
+      </button>
+      <button class="btn btn-regresar" onclick="document.location='menu.html'">
+        ⬅ Regresar al Menú
+      </button>
+      <button class="btn btn-continuar" onclick="document.location='diex.html'">
+        Continuar a Siguiente Página ➡
+      </button>
+    </div>
+  </div>
+
+</body>
+</html>

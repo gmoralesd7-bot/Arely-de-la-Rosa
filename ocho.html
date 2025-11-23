@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Evaluación y Autoevaluación</title>
+  
+  <!-- Tipografía educativa bonita -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #FFF4E6 0%, #FFE8CC 50%, #FFD9A8 100%);
+      min-height: 100vh;
+      padding: 20px;
+      color: #1F2937;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.1;
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 30px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 250, 240, 0.95));
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(255, 152, 0, 0.2);
+      border: 2px solid rgba(255, 183, 77, 0.4);
+    }
+
+    h1 {
+      text-align: center;
+      color: #E65100;
+      font-size: 32px;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 4px rgba(255, 152, 0, 0.2);
+      font-weight: 600;
+      border-bottom: 4px solid #FF9800;
+      padding-bottom: 15px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #F57C00;
+      font-size: 18px;
+      margin-bottom: 40px;
+      font-weight: 500;
+    }
+
+    .intro {
+      background: linear-gradient(135deg, rgba(255, 224, 178, 0.6), rgba(255, 204, 128, 0.4));
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      border-left: 6px solid #FF9800;
+      box-shadow: 0 5px 15px rgba(255, 152, 0, 0.15);
+    }
+
+    .intro p {
+      color: #374151;
+      font-size: 18px;
+      line-height: 1.8;
+      font-weight: 500;
+    }
+
+    .flowchart {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .flow-connector {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 30px;
+      background: linear-gradient(180deg, #FF9800, #FFB74D);
+      z-index: 1;
+      animation: pulseFlow 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseFlow {
+      0%, 100% { opacity: 0.6; transform: translateX(-50%) scaleY(1); }
+      50% { opacity: 1; transform: translateX(-50%) scaleY(1.1); }
+    }
+
+    .evaluation-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 250, 240, 0.9));
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(255, 152, 0, 0.2);
+      transition: all 0.3s ease;
+      border: 3px solid #FFB74D;
+      width: 100%;
+      max-width: 900px;
+      position: relative;
+      display: flex;
+      gap: 25px;
+      align-items: flex-start;
+    }
+
+    .evaluation-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(255, 152, 0, 0.3);
+      border-color: #FF9800;
+    }
+
+    .evaluation-card::before {
+      content: "↓";
+      position: absolute;
+      top: -35px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 32px;
+      color: #FF9800;
+      font-weight: bold;
+      animation: bounceArrow 1.5s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    @keyframes bounceArrow {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-10px); }
+    }
+
+    .evaluation-card:first-child::before {
+      display: none;
+    }
+
+    .evaluation-image {
+      flex-shrink: 0;
+      width: 180px;
+      height: 140px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      border: 3px solid #FFB74D;
+    }
+
+    .evaluation-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .evaluation-content {
+      flex: 1;
+    }
+
+    .evaluation-title {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: #E65100;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+    }
+
+    .evaluation-emoji {
+      font-size: 32px;
+      animation: rotateEmoji 3s ease-in-out infinite;
+    }
+
+    @keyframes rotateEmoji {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(10deg) scale(1.1); }
+      50% { transform: rotate(0deg) scale(1.2); }
+      75% { transform: rotate(-10deg) scale(1.1); }
+    }
+
+    .evaluation-description {
+      color: #4B5563;
+      font-size: 16px;
+      line-height: 1.8;
+      font-weight: 500;
+      margin-bottom: 15px;
+    }
+
+    .questions-list {
+      background: rgba(255, 224, 178, 0.4);
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 15px;
+      border-left: 4px solid #FF9800;
+    }
+
+    .questions-list ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .questions-list li {
+      padding: 12px 0;
+      padding-left: 35px;
+      position: relative;
+      color: #374151;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .questions-list li::before {
+      content: "❓";
+      position: absolute;
+      left: 0;
+      font-size: 20px;
+      animation: bounceEmoji 2s ease-in-out infinite;
+    }
+
+    @keyframes bounceEmoji {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .highlight {
+      background: rgba(255, 183, 77, 0.3);
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-weight: 600;
+      color: #E65100;
+    }
+
+    .buttons-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 25px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      flex: 1;
+      min-width: 150px;
+      max-width: 250px;
+      font-weight: 500;
+    }
+
+    .btn-regresar {
+      background: linear-gradient(135deg, #FF9800, #FFB74D);
+      color: white;
+    }
+
+    .btn-regresar:hover {
+      background: linear-gradient(135deg, #F57C00, #FF9800);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 152, 0, 0.4);
+    }
+
+    .btn-continuar {
+      background: linear-gradient(135deg, #F57C00, #FF9800);
+      color: white;
+    }
+
+    .btn-continuar:hover {
+      background: linear-gradient(135deg, #E65100, #F57C00);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 152, 0, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .evaluation-card {
+        flex-direction: column;
+      }
+
+      .evaluation-image {
+        width: 100%;
+        height: 200px;
+      }
+
+      .container {
+        padding: 25px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="container">
+    <h1>✅ 8. Evaluación y Autoevaluación 📊</h1>
+    <p class="subtitle">Mecanismos de evaluación coherentes con los objetivos</p>
+
+    <div class="intro">
+      <p>💡 El OVA debe incorporar mecanismos de evaluación coherentes con los objetivos de aprendizaje, permitiendo a los estudiantes reflexionar sobre su progreso y desarrollar habilidades metacognitivas.</p>
+    </div>
+
+    <div class="flowchart">
+      <div class="evaluation-card">
+        <div class="evaluation-image">
+          <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&q=80" alt="Autoevaluaciones" />
+        </div>
+        <div class="evaluation-content">
+          <h2 class="evaluation-title">
+            <span class="evaluation-emoji">📝</span>
+            Autoevaluaciones Formativas
+          </h2>
+          <p class="evaluation-description">
+            <span class="highlight">Cuestionarios al final de cada módulo</span> para que el estudiante revise su comprensión y reflexione sobre su aprendizaje. Permiten identificar fortalezas y áreas de mejora de forma continua.
+          </p>
+        </div>
+      </div>
+
+      <div class="evaluation-card">
+        <div class="evaluation-image">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&q=80" alt="Co-evaluación" />
+        </div>
+        <div class="evaluation-content">
+          <h2 class="evaluation-title">
+            <span class="evaluation-emoji">👥</span>
+            Co-evaluación
+          </h2>
+          <p class="evaluation-description">
+            Mediante <span class="highlight">rúbricas para evaluar los micromódulos</span> creados por sus pares, fomentando el aprendizaje colaborativo y la retroalimentación constructiva. Los estudiantes aprenden a evaluar y recibir feedback.
+          </p>
+        </div>
+      </div>
+
+      <div class="evaluation-card">
+        <div class="evaluation-image">
+          <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&q=80" alt="Auto-reflexión" />
+        </div>
+        <div class="evaluation-content">
+          <h2 class="evaluation-title">
+            <span class="evaluation-emoji">🤔</span>
+            Auto-reflexión
+          </h2>
+          <p class="evaluation-description">
+            <span class="highlight">Diario metacognitivo</span> donde el estudiante registra su progreso, dificultades y ajustes en su proceso de aprendizaje. Desarrolla la capacidad de reflexionar sobre el propio aprendizaje.
+          </p>
+        </div>
+      </div>
+
+      <div class="evaluation-card">
+        <div class="evaluation-image">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&q=80" alt="Evaluación sumativa" />
+        </div>
+        <div class="evaluation-content">
+          <h2 class="evaluation-title">
+            <span class="evaluation-emoji">📊</span>
+            Evaluación Sumativa
+          </h2>
+          <p class="evaluation-description">
+            Al finalizar el OVA, un <span class="highlight">reporte final</span> en el que cada estudiante responde preguntas como:
+          </p>
+          <div class="questions-list">
+            <ul>
+              <li>¿Qué estrategias de aprendizaje autónomo has implementado y con qué resultados?</li>
+              <li>¿Cómo ha cambiado tu uso de las TIC para estudiar?</li>
+              <li>¿Qué acciones seguirás usando después del OVA para mejorar tu aprendizaje?</li>
+              <li>Propuesta de mejora para el mismo OVA (qué funcionó, qué no).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="evaluation-card">
+        <div class="evaluation-image">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&q=80" alt="Retroalimentación" />
+        </div>
+        <div class="evaluation-content">
+          <h2 class="evaluation-title">
+            <span class="evaluation-emoji">💬</span>
+            Retroalimentación del Docente
+          </h2>
+          <p class="evaluation-description">
+            Basada en los <span class="highlight">proyectos y las autoevaluaciones</span>, el docente puede dar <span class="highlight">comentarios personalizados</span> que guíen y mejoren el proceso de aprendizaje del estudiante. Facilita el crecimiento continuo.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="buttons-container">
+      <button class="btn btn-regresar" onclick="document.location='siete.html'">
+        ⬅ Página Anterior
+      </button>
+      <button class="btn btn-regresar" onclick="document.location='menu.html'">
+        ⬅ Regresar al Menú
+      </button>
+      <button class="btn btn-continuar" onclick="document.location='nueve.html'">
+        Continuar a Siguiente Página ➡
+      </button>
+    </div>
+  </div>
+
+</body>
+</html>

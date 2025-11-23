@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Índice del OVA</title>
+
+  <!-- Tipografía educativa -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body{
+      margin:0;
+      font-family: 'Poppins', 'Roboto', Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #6B7280 0%, #9CA3AF 50%, #D1D5DB 100%);
+      min-height:100vh;
+      padding:20px;
+      color:#1F2937;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.12;
+      z-index: -1;
+    }
+
+    .container{
+      max-width:900px;
+      margin:0 auto;
+      padding:30px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(249, 250, 251, 0.98));
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(229, 231, 235, 0.8);
+    }
+
+    h1{
+      text-align:center;
+      color:#1F2937;
+      margin-bottom:40px;
+      font-size:32px;
+      font-weight: 600;
+      border-bottom: 3px solid #6B7280;
+      padding-bottom: 15px;
+    }
+
+    .header-image {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .header-image img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .indice-item{
+      background: rgba(243, 244, 246, 0.8);
+      padding:20px;
+      margin-bottom:15px;
+      border-radius:12px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(229, 231, 235, 0.6);
+      transition: all 0.3s ease;
+    }
+
+    .indice-item:hover{
+      background: rgba(255, 255, 255, 0.95);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .indice-texto{
+      flex:1;
+      font-size:16px;
+      color:#374151;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .indice-numero{
+      font-weight:bold;
+      margin-right:10px;
+      color:#6B7280;
+      font-size:20px;
+      min-width: 30px;
+    }
+
+    .indice-emoji {
+      font-size: 24px;
+      margin-right: 8px;
+    }
+
+    .btn-modulo {
+      border: none;
+      color: white;
+      padding: 12px 25px;
+      font-size: 14px;
+      cursor: pointer;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #6B7280, #9CA3AF);
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .btn-modulo:hover {
+      background: linear-gradient(135deg, #4B5563, #6B7280);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-inicial {
+      display: block;
+      margin: 30px auto 0;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #3B82F6, #60A5FA);
+      color: white;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-inicial:hover {
+      background: linear-gradient(135deg, #2563EB, #3B82F6);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+    }
+
+    @media (max-width: 600px) {
+      .indice-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+
+      .btn-modulo {
+        width: 100%;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>📚 Índice del OVA 🎓</h1>
+
+    <div class="header-image">
+      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80" alt="Educación y tecnología" />
+    </div>
+
+    <div class="indice-item">
+      <div class="indice-texto">
+        <span class="indice-numero">1.</span>
+        <span class="indice-emoji">📖</span>
+        Justificación / Introducción
+      </div>
+      <button class="btn-modulo" onclick="document.location='UNO.html'">Ir al Módulo</button>
+    </div>
+
+    <div class="indice-item">
+      <div class="indice-texto">
+        <span class="indice-numero">2.</span>
+        <span class="indice-emoji">🎯</span>
+        Principios pedagógicos universitarios que sustenta
+      </div>
+      <button class="btn-modulo" onclick="document.location='DOS.html'">Ir al Módulo</button>
+    </div>
+
+    <div class="indice-item">
+      <div class="indice-texto">
+        <span class="indice-numero">3.</span>
+        <span class="indice-emoji">🎯</span>
+        Objetivos del OVA
+      </div>
+      <button class="btn-modulo" onclick="document.location='tres.html'">Ir al Módulo</button>
+    </div>
+
+    <div class="indice-item">
+      <div class="indice-texto">
+        <span class="indice-numero">4.</span>
+        <span class="indice-emoji">📋</span>
+        Contenidos
+      </div>
+      <button class="btn-modulo" onclick="document.location='cuatro.html'">Ir al Módulo</button>
+    </div>
+
+    <div class="indice-item">
+      <div class="indice-texto">
+        <span class="indice-numero">5.</span>
+        <span class="indice-emoji">🏗️</span>
+        Estructura del OVA
+      </div>
+      <button class="btn-modulo" onclick="document.location='cinco.html'">Ir al Módulo</button>
+    </div>
+
+    <div class="indice-item">
+      <div class="indice-texto">
+        <span class="indice-numero">6.</span>
+        <span class="indice-emoji">✏️</span>
+        Actividades de aprendizaje
+      </div>
+      <button class="btn-modulo" onclick="document.location='seis.html'">Ir al Módulo</button>
+    </div>
+
+    <div class="indice-item">
+      <div class="indice-texto">
+        <span class="indice-numero">7.</span>
+        <span class="indice-emoji">🤝</span>
+        Actividades de interacción
+      </div>
+      <button class="btn-modulo" onclick="document.location='siete.html'">Ir al Módulo</button>
+    </div>
+
+    <div class="indice-item">
+      <div class="indice-texto">
+        <span class="indice-numero">8.</span>
+        <span class="indice-emoji">✅</span>
+        Evaluación y autoevaluación
+      </div>
+      <button class="btn-modulo" onclick="document.location='ocho.html'">Ir al Módulo</button>
+    </div>
+
+    <div class="indice-item">
+      <div class="indice-texto">
+        <span class="indice-numero">9.</span>
+        <span class="indice-emoji">🛠️</span>
+        Recursos y herramientas
+      </div>
+      <button class="btn-modulo" onclick="document.location='nueve.html'">Ir al Módulo</button>
+    </div>
+
+    <div class="indice-item">
+      <div class="indice-texto">
+        <span class="indice-numero">10.</span>
+        <span class="indice-emoji">🔗</span>
+        Referencias y enlaces
+      </div>
+      <button class="btn-modulo" onclick="document.location='diex.html'">Ir al Módulo</button>
+    </div>
+
+    <div class="indice-item">
+      <div class="indice-texto">
+        <span class="indice-numero">11.</span>
+        <span class="indice-emoji">🌎</span>
+        Adaptaciones al contexto guatemalteco
+      </div>
+      <button class="btn-modulo" onclick="document.location='once.html'">Ir al Módulo</button>
+    </div>
+
+    <button class="btn-inicial" onclick="document.location='index.html'">
+      🏠 Regresar a Página Inicial
+    </button>
+
+  </div>
+
+</body>
+</html>
